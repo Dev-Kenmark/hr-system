@@ -94,7 +94,7 @@ export default function Sidebar() {
               }
             </div>
             <div style={{ minWidth: 0, flex: 1 }}>
-              <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'white', truncate: true, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <div style={{ fontSize: '0.8rem', fontWeight: 600, color: 'white', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {user.display_name}
               </div>
               <div style={{ fontSize: '0.65rem', color: 'rgba(255,255,255,0.35)', textTransform: 'capitalize' }}>{user.role}</div>
