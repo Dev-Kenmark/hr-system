@@ -14,8 +14,8 @@ if (!supabaseUrl || !supabaseAnonKey) {
 }
 
 export const supabase = createClient(
-  supabaseUrl ?? 'https://placeholder.supabase.co',
-  supabaseAnonKey ?? 'placeholder'
+  supabaseUrl ?? 'https://fgmlbbxlfpfkfkrjhzkf.supabase.co',
+  supabaseAnonKey ?? 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZnbWxiYnhsZnBma2ZrcmpoemtmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkwODQwODgsImV4cCI6MjA5NDY2MDA4OH0.O8EuIyFOALuSALrqtxu4rixzHlWcBf1OobuANDrgpDM'
 );
 
 // Upload a file to Supabase Storage
