@@ -201,7 +201,7 @@ export default function LoginPage() {
         </div>
       </div>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .login-root {
           position: relative; min-height: 100vh; width: 100%;
           background: linear-gradient(160deg, #03051a 0%, #0a0d35 40%, #060d2a 100%);
@@ -446,7 +446,7 @@ export default function LoginPage() {
         @media (max-height: 700px) {
           .login-root { align-items: flex-start; padding-top: 1rem; padding-bottom: 1rem; }
         }
-      `}</style>
+      ` }} />
     </div>
   );
 }

@@ -493,6 +493,8 @@ body {
   border-color: rgba(99,102,241,0.6) !important;
   box-shadow: 0 0 0 3px rgba(99,102,241,0.15) !important;
 }
+/* Fix select dropdown options — white text on white bg bug */
+.swal2-select option { background-color: #1a1b4b !important; color: white !important; }
 .swal2-validation-message {
   background: rgba(239,68,68,0.1) !important; color: #fca5a5 !important;
   border: 1px solid rgba(239,68,68,0.2) !important; border-radius: 8px !important;
@@ -540,3 +542,167 @@ body {
 
 /* Main layout when sidebar is present */
 body { margin-left: 0 !important; }
+
+/* =============================================
+   THEME SYSTEM – 10 themes (5 dark + 5 light)
+   ============================================= */
+
+/* --- DARK: Ocean --- */
+[data-theme="ocean"] { --primary: 6 182 212; --secondary: 59 130 246; --accent: 34 211 238; }
+[data-theme="ocean"] body {
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(6,182,212,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 80%, rgba(59,130,246,0.14) 0%, transparent 55%),
+    linear-gradient(160deg, #010d1a 0%, #011629 45%, #011220 100%);
+  background-attachment: fixed;
+}
+
+/* --- DARK: Forest --- */
+[data-theme="forest"] { --primary: 16 185 129; --secondary: 20 184 166; --accent: 34 197 94; }
+[data-theme="forest"] body {
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(16,185,129,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 80%, rgba(20,184,166,0.14) 0%, transparent 55%),
+    linear-gradient(160deg, #020d08 0%, #04160c 45%, #031210 100%);
+  background-attachment: fixed;
+}
+
+/* --- DARK: Crimson --- */
+[data-theme="crimson"] { --primary: 239 68 68; --secondary: 236 72 153; --accent: 248 113 113; }
+[data-theme="crimson"] body {
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(239,68,68,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 80%, rgba(236,72,153,0.14) 0%, transparent 55%),
+    linear-gradient(160deg, #1a0305 0%, #250508 45%, #1e0305 100%);
+  background-attachment: fixed;
+}
+
+/* --- DARK: Aurora --- */
+[data-theme="aurora"] { --primary: 168 85 247; --secondary: 6 182 212; --accent: 192 132 252; }
+[data-theme="aurora"] body {
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(168,85,247,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 80%, rgba(6,182,212,0.14) 0%, transparent 55%),
+    linear-gradient(160deg, #0a0518 0%, #140828 45%, #060d20 100%);
+  background-attachment: fixed;
+}
+
+/* --- LIGHT THEMES: shared overrides --- */
+.light-mode body { color: #1e1b4b; }
+.light-mode .glass {
+  background: rgba(255,255,255,0.72) !important;
+  border-color: rgba(0,0,0,0.09) !important;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07) !important;
+}
+.light-mode .glass-light {
+  background: rgba(255,255,255,0.85) !important;
+  border-color: rgba(0,0,0,0.12) !important;
+}
+.light-mode .glass-heavy {
+  background: rgba(255,255,255,0.94) !important;
+  border-color: rgba(0,0,0,0.14) !important;
+}
+.light-mode .glass:hover { border-color: rgba(0,0,0,0.18) !important; }
+.light-mode [class*="text-white"] {
+  color: rgb(30 27 75 / var(--tw-text-opacity, 1)) !important;
+}
+.light-mode .input-glass {
+  background: rgba(255,255,255,0.85) !important;
+  border-color: rgba(0,0,0,0.14) !important;
+  color: #1e1b4b !important;
+}
+.light-mode .input-glass::placeholder { color: rgba(30,27,75,0.38) !important; }
+.light-mode .form-label { color: rgba(30,27,75,0.55) !important; }
+.light-mode .tab-bar { background: rgba(0,0,0,0.07) !important; border-color: rgba(0,0,0,0.11) !important; }
+.light-mode .tab-item { color: rgba(30,27,75,0.55) !important; }
+.light-mode .tab-item:hover { background: rgba(0,0,0,0.05) !important; }
+.light-mode .table-glass thead th {
+  background: rgba(0,0,0,0.04) !important;
+  color: rgba(30,27,75,0.48) !important;
+  border-color: rgba(0,0,0,0.09) !important;
+}
+.light-mode .table-glass tbody td { color: rgba(30,27,75,0.82) !important; }
+.light-mode .table-glass tbody tr { border-color: rgba(0,0,0,0.05) !important; }
+.light-mode .table-glass tbody tr:hover { background: rgba(0,0,0,0.025) !important; }
+.light-mode .btn-ghost {
+  background: rgba(0,0,0,0.06) !important;
+  color: rgba(30,27,75,0.78) !important;
+  border-color: rgba(0,0,0,0.14) !important;
+}
+.light-mode .btn-ghost:hover { background: rgba(0,0,0,0.1) !important; }
+.light-mode .modal-box {
+  background: rgba(255,255,255,0.97) !important;
+  border-color: rgba(var(--primary),0.25) !important;
+}
+.light-mode .shimmer {
+  background: linear-gradient(90deg,rgba(0,0,0,0.03) 25%,rgba(0,0,0,0.07) 50%,rgba(0,0,0,0.03) 75%) !important;
+  background-size: 200% 100% !important;
+}
+.light-mode ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.18) !important; }
+.light-mode ::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.28) !important; }
+/* SweetAlert light */
+.light-mode .swal-glass-popup {
+  background: rgba(255,255,255,0.97) !important;
+  border-color: rgba(var(--primary),0.25) !important;
+}
+.light-mode .swal2-title { color: #1e1b4b !important; }
+.light-mode .swal2-html-container { color: rgba(30,27,75,0.65) !important; }
+.light-mode .swal-toast-popup {
+  background: rgba(255,255,255,0.97) !important;
+  color: #1e1b4b !important;
+}
+.light-mode .swal-cancel-btn {
+  background: rgba(0,0,0,0.06) !important;
+  color: rgba(30,27,75,0.7) !important;
+  border-color: rgba(0,0,0,0.14) !important;
+}
+
+/* --- LIGHT: Cloud (indigo) --- */
+[data-theme="cloud"] { --primary: 99 102 241; --secondary: 139 92 246; }
+[data-theme="cloud"] body {
+  background: radial-gradient(ellipse 70% 60% at 15% 20%, rgba(99,102,241,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 80%, rgba(139,92,246,0.1) 0%, transparent 55%),
+    linear-gradient(160deg, #eef2ff 0%, #f5f3ff 45%, #ecfeff 100%);
+  background-attachment: fixed;
+}
+[data-theme="cloud"] .glass { border-color: rgba(99,102,241,0.15) !important; }
+
+/* --- LIGHT: Sage (green) --- */
+[data-theme="sage"] { --primary: 16 185 129; --secondary: 20 184 166; }
+[data-theme="sage"] body {
+  background: radial-gradient(ellipse 70% 60% at 15% 20%, rgba(16,185,129,0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 80%, rgba(20,184,166,0.08) 0%, transparent 55%),
+    linear-gradient(160deg, #f0fdf4 0%, #ecfdf5 45%, #f0fdfa 100%);
+  background-attachment: fixed;
+}
+[data-theme="sage"] .glass { border-color: rgba(16,185,129,0.15) !important; }
+
+/* --- LIGHT: Rose (pink) --- */
+[data-theme="rose"] { --primary: 236 72 153; --secondary: 244 63 94; }
+[data-theme="rose"] body {
+  background: radial-gradient(ellipse 70% 60% at 15% 20%, rgba(236,72,153,0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 80%, rgba(244,63,94,0.08) 0%, transparent 55%),
+    linear-gradient(160deg, #fff1f2 0%, #fdf2f8 45%, #fce7f3 100%);
+  background-attachment: fixed;
+}
+[data-theme="rose"] .glass { border-color: rgba(236,72,153,0.15) !important; }
+
+/* --- LIGHT: Sky (blue) --- */
+[data-theme="sky"] { --primary: 14 165 233; --secondary: 99 102 241; }
+[data-theme="sky"] body {
+  background: radial-gradient(ellipse 70% 60% at 15% 20%, rgba(14,165,233,0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 80%, rgba(99,102,241,0.08) 0%, transparent 55%),
+    linear-gradient(160deg, #f0f9ff 0%, #e0f2fe 45%, #e0e7ff 100%);
+  background-attachment: fixed;
+}
+[data-theme="sky"] .glass { border-color: rgba(14,165,233,0.15) !important; }
+
+/* --- LIGHT: Sand (amber) --- */
+[data-theme="sand"] { --primary: 245 158 11; --secondary: 249 115 22; }
+[data-theme="sand"] body {
+  background: radial-gradient(ellipse 70% 60% at 15% 20%, rgba(245,158,11,0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 80%, rgba(249,115,22,0.08) 0%, transparent 55%),
+    linear-gradient(160deg, #fffbeb 0%, #fef3c7 45%, #fff7ed 100%);
+  background-attachment: fixed;
+}
+[data-theme="sand"] .glass { border-color: rgba(245,158,11,0.15) !important; }

@@ -17,7 +17,8 @@
     "next": "14.1.0",
     "react": "^18",
     "react-dom": "^18",
-    "sweetalert2": "^11.26.24"
+    "sweetalert2": "^11.26.24",
+    "util-deprecate": "^1.0.2"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",

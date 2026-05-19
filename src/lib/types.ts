@@ -53,6 +53,7 @@ export type ApplicantStatus =
   | 'not_qualified'
   | 'for_requirements'
   | 'for_hiring'
+  | 'not_hired'
   | 'hired'
   | 'forfeited';
 
@@ -73,6 +74,7 @@ export interface Applicant {
   hr_user_id?: string;
   business_unit_id?: string;
   position_id?: string;
+  interview_date?: string;
   created_at: string;
   updated_at: string;
   // Joined relations
@@ -161,7 +163,8 @@ export const STATUS_LABELS: Record<ApplicantStatus, string> = {
   qualified: 'Qualified',
   not_qualified: 'Not Qualified',
   for_requirements: 'For Requirements',
-  for_hiring: 'For Hiring',
+  for_hiring: 'For Deployment',
+  not_hired: 'Not Hired',
   hired: 'Hired',
   forfeited: 'Forfeited',
 };
@@ -175,6 +178,7 @@ export const STATUS_COLORS: Record<ApplicantStatus, string> = {
   not_qualified: 'bg-red-500/20 text-red-300 border-red-500/30',
   for_requirements: 'bg-orange-500/20 text-orange-300 border-orange-500/30',
   for_hiring: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+  not_hired: 'bg-red-500/20 text-red-300 border-red-500/30',
   hired: 'bg-green-500/20 text-green-300 border-green-500/30',
   forfeited: 'bg-gray-500/20 text-gray-400 border-gray-500/30',
 };

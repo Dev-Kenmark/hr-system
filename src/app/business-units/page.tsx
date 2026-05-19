@@ -4,7 +4,7 @@ import { supabase } from '@/lib/supabase';
 import { BusinessUnit, ClientRequest } from '@/lib/types';
 import Modal from '@/components/ui/Modal';
 import { swalConfirm, swalSuccess, swalError, swalToast } from '@/lib/swal';
-import { Building2, Plus, Pencil, Trash2, MapPin, Briefcase, ListPlus, ChevronDown, ChevronUp, Loader2, X, Save } from 'lucide-react';
+import { Building2, Plus, Pencil, Trash2, MapPin, Briefcase, ListPlus, ChevronDown, ChevronUp, Loader2, X, Save, PlusCircle } from 'lucide-react';
 
 export default function BusinessUnitsPage() {
   const [businessUnits, setBusinessUnits] = useState<BusinessUnit[]>([]);
@@ -17,6 +17,7 @@ export default function BusinessUnitsPage() {
   const [newPositions, setNewPositions] = useState<string[]>(['']);
   const [reqForm, setReqForm] = useState({position_id:'',quantity_needed:1});
   const [saving, setSaving] = useState(false);
+  const [addReqModal, setAddReqModal] = useState<{open:boolean;req:ClientRequest|null;addQty:number}>({open:false,req:null,addQty:1});
 
   const load=useCallback(async()=>{ const [buR,crR]=await Promise.all([supabase.from('business_units').select('*, positions(*)').order('name'),supabase.from('client_requests').select('*, positions(title), business_units(name)').order('created_at',{ascending:false})]); setBusinessUnits((buR.data||[]) as BusinessUnit[]); setClientRequests((crR.data||[]) as ClientRequest[]); setLoading(false); },[]);
   useEffect(()=>{load();},[load]);
@@ -74,6 +75,19 @@ export default function BusinessUnitsPage() {
     swalToast('Request deleted','info'); await load();
   };
 
+  const openAddReq=(r:ClientRequest)=>setAddReqModal({open:true,req:r,addQty:1});
+  const saveAddReq=async()=>{
+    if(!addReqModal.req||addReqModal.addQty<1)return;
+    const r=addReqModal.req; const pos=(r.positions as any)?.title||'position';
+    const newTotal=r.quantity_needed+addReqModal.addQty;
+    const ok=await swalConfirm({title:'Add Slots?',text:`Add <strong>${addReqModal.addQty}</strong> more slot(s) to <strong>${pos}</strong>? New total: <strong>${newTotal}</strong>`,confirmText:'Add Slots'});
+    if(!ok)return;
+    setSaving(true);
+    await supabase.from('client_requests').update({quantity_needed:newTotal}).eq('id',r.id);
+    await swalSuccess('Slots Added!',`${pos} updated to ${newTotal} slots.`);
+    setAddReqModal({open:false,req:null,addQty:1}); setSaving(false); await load();
+  };
+
   return (
     <div className="space-y-5 animate-fade-in">
       <div className="flex items-center justify-between">
@@ -122,7 +136,7 @@ export default function BusinessUnitsPage() {
                     return(<div key={r.id} className="p-3 rounded-lg" style={{background:'rgba(255,255,255,0.05)',border:'1px solid rgba(255,255,255,0.08)'}}>
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-sm font-medium text-white/80">{(r.positions as any)?.title||'?'}</span>
-                        <div className="flex items-center gap-2"><span className="text-xs text-white/50"><span className="text-teal-400 font-bold">{r.quantity_hired}</span>/{r.quantity_needed}</span><button onClick={()=>deleteReq(r.id)} className="text-white/25 hover:text-red-400 transition-colors"><Trash2 size={11}/></button></div>
+                        <div className="flex items-center gap-2"><span className="text-xs text-white/50"><span className="text-teal-400 font-bold">{r.quantity_hired}</span>/{r.quantity_needed}</span><button onClick={()=>openAddReq(r)} title="Add more slots" className="text-white/25 hover:text-indigo-400 transition-colors"><PlusCircle size={11}/></button><button onClick={()=>deleteReq(r.id)} className="text-white/25 hover:text-red-400 transition-colors"><Trash2 size={11}/></button></div>
                       </div>
                       <div className="h-1.5 rounded-full bg-white/8"><div className="h-full rounded-full bg-gradient-to-r from-teal-500 to-green-500 transition-all" style={{width:`${pct}%`}}/></div>
                       {rem>0&&<div className="text-xs text-amber-400/70 mt-1">{rem} slot{rem>1?'s':''} remaining</div>}
@@ -148,6 +162,26 @@ export default function BusinessUnitsPage() {
             </div>
           </div>
           <div className="flex gap-3 justify-end"><button className="btn-ghost" onClick={()=>setBuModal({open:false,editing:null})}>Cancel</button><button className="btn-primary" onClick={saveBU} disabled={saving}>{saving?<Loader2 size={14} className="animate-spin"/>:<Save size={14}/>}{buModal.editing?'Update':'Create'}</button></div>
+        </div>
+      </Modal>
+
+      {/* Add Slots Modal */}
+      <Modal open={addReqModal.open} onClose={()=>setAddReqModal({open:false,req:null,addQty:1})} title="Add Slots to Request" subtitle={(addReqModal.req?.positions as any)?.title||''}>
+        <div className="space-y-4">
+          <div className="p-3 rounded-xl" style={{background:'rgba(255,255,255,0.05)',border:'1px solid rgba(255,255,255,0.08)'}}>
+            <div className="text-xs text-white/45 mb-1">Current quantity needed</div>
+            <div className="text-2xl font-black text-white">{addReqModal.req?.quantity_needed ?? 0}</div>
+            <div className="text-xs text-teal-400 mt-0.5">{addReqModal.req?.quantity_hired ?? 0} already hired</div>
+          </div>
+          <div>
+            <label className="form-label">How many more to add?</label>
+            <input className="input-glass" type="number" min={1} value={addReqModal.addQty} onChange={e=>setAddReqModal(p=>({...p,addQty:Math.max(1,parseInt(e.target.value)||1)}))}/>
+            {addReqModal.req&&<p className="text-xs text-indigo-300 mt-1.5">New total will be <strong>{addReqModal.req.quantity_needed+addReqModal.addQty}</strong> slots</p>}
+          </div>
+          <div className="flex gap-3 justify-end">
+            <button className="btn-ghost" onClick={()=>setAddReqModal({open:false,req:null,addQty:1})}>Cancel</button>
+            <button className="btn-primary" onClick={saveAddReq} disabled={saving}>{saving?<Loader2 size={14} className="animate-spin"/>:<PlusCircle size={14}/>}Add Slots</button>
+          </div>
         </div>
       </Modal>
 

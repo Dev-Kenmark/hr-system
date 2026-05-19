@@ -6,6 +6,9 @@ export interface SystemUser {
   display_name: string;
   photo_url?: string;
   role: 'admin' | 'hr' | 'viewer';
+  hr_position?: string;
+  hr_user_id?: string;
+  assigned_business_unit_ids?: string[];
   perm_dashboard: boolean;
   perm_applicants_view: boolean;
   perm_applicants_manage: boolean;
@@ -15,6 +18,7 @@ export interface SystemUser {
   perm_hr_registry_manage: boolean;
   perm_hr_management: boolean;
   perm_user_management: boolean;
+  perm_revert_status: boolean;
 }
 
 export function getSession(): SystemUser | null {
